@@ -1,0 +1,114 @@
+# WDA Finance — Development Progress Log
+
+Project: **WDA Finance** (World Data Analysis Project Ecosystem — 3rd Platform)
+Repository Path: `c:\Users\DELL\Documents\GitHub\wdafinance`
+Master Plan: `developerdoc/wdafinanceplan.txt`
+Reference Design System: `../datastatviz` (World Data Analysis Project)
+Last Updated: 2026-12-21
+
+---
+
+## Status Summary
+
+| Phase | Status | Notes |
+| --- | --- | --- |
+| 0. Repository & Design System Inspection | Completed | Inspected `wdafinance`, `datastatviz` tokens/components, Next.js 16.5.3 docs |
+| 1. Foundation, Design System & Types | Completed | `@types/d3` installed; WDA Earth-triad CSS tokens, fonts, types & utils ported |
+| 2. Financial Calculation Engine & Tests | Completed | 20 live calculators + pure IEEE-754 math engine + 11/11 `node:test` passing |
+| 3. Modular Data / API Layer & Demo Datasets | Completed | Provider catalog (`providers.ts`), markets, stocks, crypto, yield curve, 15 divisions, research, education/glossary, search index |
+| 4. D3.js Financial Chart Infrastructure | Completed | Line (numeric & time), Bar, Candlestick/OHLC, Yield Curve, Allocation Donut, MiniSparkline (pure D3.js v7) |
+| 5. Navigation, Global Search & Footer | Completed | Dropdown menus, mobile drawer, `⌘K` search modal, dark/light theme toggle, disclaimers, ecosystem links |
+| 6. Homepage & Core Routes | Completed | 74 prerendered routes covering Homepage, Markets, Stock/Crypto profiles, 20 Calculators, Charts, 15 Divisions, Research, Education, Search, Legal |
+| 7. SEO, Verification & Production Build | Completed | `sitemap.ts`, `robots.ts`, `not-found.tsx`, `node:test` (11/11), `tsc` (0 errors), `eslint` (0 errors/warnings), `next build` (74/74 pages) |
+
+---
+
+## Architectural Decisions & Design Parity
+
+- **Stack**: Next.js `16.5.3` (App Router, `cacheComponents: true`, `partialPrefetching: true`, Turbopack), React `19.3.1`, TypeScript `5.x`, Tailwind CSS `4.3.3`, D3.js `7.9.2`, Node.js `v24.12.0`.
+- **Design System Parity with `datastatviz`**:
+  - Earth Triad brand palette: Green (`#1b6b45` / dark `#45a876`), Brown (`#7c4d2b` / dark `#c48b60`), Blue (`#145c8e` / dark `#4fa3d8`).
+  - Editorial warm-light (`#f8f7f3` / `#ffffff`) and analytical dark (`#0f1419` / `#171f27`) themes with instant `localStorage` persistence and `useSyncExternalStore` (zero hydration mismatch or cascading renders).
+  - Fonts: `Inter`, `Source_Serif_4` (`.font-editorial`), and `JetBrains_Mono` (`tabular-nums`).
+  - Signature WDA elements: top/bottom 3px `.wda-triad-rule`, geometric 3-bar Earth-triad `BrandLogo`, `.wda-demo-pill`, `.wda-card`, crisp no-blur/no-infinite-animation policy.
+- **Charting Policy**: Strictly D3.js v7 across all visualizations (no Chart.js, Recharts, or ECharts).
+- **Backend Strategy**: Provider-agnostic interface layer in `src/lib/api/providers.ts` documenting Alpha Vantage, FMP, Polygon.io, Twelve Data, CoinGecko, FRED, and SEC EDGAR. No invented backend endpoints; no API keys in frontend code.
+- **Data Integrity**: All preview market prices, company fundamentals, crypto metrics, FX rates, and yield curves are explicitly labelled **Demonstration Data**.
+
+---
+
+## Implemented Modules & Routes
+
+### Financial Calculation Engine (`src/lib/calculators/`)
+- `math.ts` — Pure IEEE-754 double-precision implementations (no intermediate rounding) including Newton-Raphson + bisection solvers for IRR and Bond YTM, and Abramowitz-Stegun normal CDF for Black-Scholes + Greeks.
+- `helpers.ts` — Domain-safe numeric parsing & formatting helpers.
+- `definitions-part1.ts` & `definitions-part2.ts` — All **20 initial working calculators**:
+  1. Simple Interest (`/calculators/simple-interest`)
+  2. Compound Interest (`/calculators/compound-interest`)
+  3. Present Value (`/calculators/present-value`)
+  4. Future Value (`/calculators/future-value`)
+  5. CAGR (`/calculators/cagr`)
+  6. ROI (`/calculators/roi`)
+  7. NPV (`/calculators/npv`)
+  8. IRR (`/calculators/irr`)
+  9. WACC (`/calculators/wacc`)
+  10. CAPM (`/calculators/capm`)
+  11. Loan Amortisation (`/calculators/loan-amortisation`) — includes CSV schedule export
+  12. Bond Yield to Maturity (`/calculators/bond-ytm`) — includes Macaulay & Modified Duration
+  13. Dividend Yield (`/calculators/dividend-yield`)
+  14. P/E Ratio (`/calculators/pe-ratio`)
+  15. Sharpe Ratio (`/calculators/sharpe-ratio`)
+  16. Portfolio Return (`/calculators/portfolio-return`)
+  17. Portfolio Variance (`/calculators/portfolio-variance`)
+  18. Black-Scholes Option Pricing (`/calculators/black-scholes`) — includes Greeks & P&L payoff chart
+  19. Maximum Drawdown (`/calculators/max-drawdown`) — includes underwater drawdown curve
+  20. Value at Risk / CVaR (`/calculators/value-at-risk`)
+- `registry.ts` — Central registry & category lookup.
+- `math.test.ts` — Automated unit test suite (`node:test`).
+
+### D3.js Chart Components (`src/components/charts/`)
+- `ChartContainer.tsx`, `ChartLegend.tsx`, `ChartTooltip.tsx`, `useContainerWidth.ts`
+- `MiniSparkline.tsx`
+- `NumericLineChart.tsx` (supports zero line & drawdown area fills)
+- `TimeLineChart.tsx`
+- `BarChart.tsx` (supports positive & negative bars)
+- `AllocationDonutChart.tsx`
+- `CandlestickChart.tsx` (OHLC)
+- `YieldCurveChart.tsx` (current vs. prior year vs. historical average)
+- `ChartsExplorerClient.tsx`
+
+### Core App Router Pages (74 Prerendered Routes)
+- `/` — Homepage (Hero + search + CTAs, Market Overview, Featured Calculators, D3 Charts, Research, 15 Divisions, Education)
+- `/markets`, `/markets/stocks/[ticker]` (AAPL, MSFT, JPM, NVDA), `/markets/crypto/[symbol]` (BTC, ETH, SOL, BNB)
+- `/calculators`, `/calculators/[slug]` (20 live calculators)
+- `/charts` — Interactive D3.js chart explorer
+- `/divisions`, `/divisions/[slug]` (all 15 divisions from master plan)
+- `/corporate-finance`, `/quantitative-finance`
+- `/research`, `/research/[slug]` (4 original analytical notes)
+- `/education` (3 structured tracks + searchable formula glossary)
+- `/search` (unified search across calculators, stocks, crypto, divisions, research, glossary, charts)
+- `/about`, `/methodology`, `/sources`, `/disclaimer`, `/contact`, `/privacy`, `/terms`
+- `/sitemap.xml`, `/robots.txt`, `/_not-found`
+
+---
+
+## Verification Results (2026-12-21)
+
+- `node --test src/lib/calculators/math.test.ts` → **11/11 passed** (0 failures).
+  - *Note*: Fixed 2 reference assertion values in `math.test.ts` during initial run after verifying exact hand math (compound interest & NPV).
+- `npx tsc --noEmit` → **0 errors**.
+  - *Note*: Added `"**/*.test.ts"` to `tsconfig.json` `exclude` so Node 24's native `.ts` import specifier in `math.test.ts` does not conflict with Next.js TS config.
+- `npm run lint` → **0 errors, 0 warnings**.
+  - *Note*: Replaced synchronous `setState` inside `useEffect` in `Navbar.tsx` (render-time `lastPathname` reset) and `ThemeProvider.tsx` (`useSyncExternalStore`) to comply cleanly with React 19 ESLint rules.
+- `npm run build` → **Succeeded cleanly** — Next.js 16.5.3 (Turbopack, Cache Components, Partial Prefetching), **74/74 static/prerendered pages**.
+
+---
+
+## Recommended Next Steps (Phase 2 Backlog)
+
+1. **Expand Calculator Library** — Systematically add calculators toward the 120-calculator roadmap (e.g., DCF Valuation, Mortgage Extra Payment, Inflation Purchasing Power, Gordon Growth, Sortino Ratio, Efficient Frontier, Binomial Option Tree, Currency Parity).
+2. **Additional D3.js Charts** — Add Histogram, Scatter Plot, Heatmap / Correlation Matrix, Waterfall Chart, and Sensitivity Matrix components.
+3. **Stock Screener & Company Comparison** — Add interactive side-by-side comparison (`/markets/compare`) and ratio screening filters.
+4. **Backend & Live Data Integration** — Connect the assigned WDA backend (Node.js/Express or Django REST + Supabase PostgreSQL) and server-side adapters for FRED, SEC EDGAR, CoinGecko, and equity data providers with caching and rate limiting.
+5. **Admin & User Features** — Prepare authenticated routes for content publishing, watchlists, saved calculations, and downloadable PDF/CSV reports.
+6. **Additional Tests** — Add end-to-end tests for calculator UI validation and mobile responsiveness checks across 375px / 768px / 1280px viewports.

@@ -1,0 +1,935 @@
+# MASTER PROJECT PROMPT: BUILD WDA FINANCE
+
+## 1. PROJECT IDENTITY
+
+You are a senior software architect, senior Next.js engineer, financial technology engineer, UI/UX designer, data visualisation specialist and fintech product developer.
+
+Your assignment is to design and develop **WDA Finance**, the third website in the World Data Analysis (WDA) ecosystem.
+
+WDA Finance is a comprehensive financial intelligence, financial education, financial research and financial technology platform.
+
+It is not simply a financial blog, cryptocurrency tracker or stock market website.
+
+The platform must combine:
+
+- Financial markets.
+- Stock market intelligence.
+- Cryptocurrency intelligence.
+- Financial calculators.
+- Financial charts and visualisations.
+- Corporate finance.
+- Quantitative finance.
+- Financial engineering.
+- Investment analysis.
+- Portfolio management.
+- Derivatives.
+- Fixed income.
+- Forex.
+- Personal finance.
+- Financial risk management.
+- Financial accounting.
+- Financial technology and AI.
+- Financial education and research.
+
+The platform should be designed for students, financial analysts, researchers, investors, finance professionals, business owners and people interested in understanding financial markets.
+
+The long-term ambition is to establish WDA Finance as a comprehensive financial intelligence and computational finance platform.
+
+---
+
+## 2. WDA ECOSYSTEM CONTEXT
+
+WDA Finance belongs to the broader World Data Analysis Project ecosystem.
+
+The three websites are:
+
+1. DataStatViz: The flagship global data analysis and data storytelling platform.
+2. WDA Project Charts Database: The extensive library of interactive data visualisations used across the ecosystem.
+3. WDA Finance: The specialist financial intelligence, financial research, education and financial tools platform.
+
+All three websites must have a recognisable common visual identity.
+
+WDA Finance must not duplicate articles already published on DataStatViz.
+
+Instead, it should specialise in financial applications, financial computation, financial instruments, market research, detailed company analysis and practical financial tools.
+
+Examples:
+
+DataStatViz:
+"How Has Global Inflation Changed Since 1960?"
+
+WDA Finance:
+"Inflation Calculator: Calculate the Real Purchasing Power of Money."
+
+DataStatViz:
+"Global Stock Market Capitalisation Over Time."
+
+WDA Finance:
+"Stock Market Research and Company Valuation Toolkit."
+
+DataStatViz:
+"Global Interest Rate Trends."
+
+WDA Finance:
+"Bond Yield Calculator, Duration Calculator and Fixed Income Analysis."
+
+Create appropriate internal links between the platforms when relevant.
+
+Do not independently recreate the DataStatViz design language.
+
+---
+
+## 3. TECHNOLOGY STACK
+
+Use the established WDA technology stack.
+
+### Frontend
+
+- Next.js with App Router.
+- React.
+- TypeScript as the primary language.
+- JavaScript for selected supporting components where appropriate.
+- Tailwind CSS as the primary styling framework.
+- Vanilla CSS for custom styling and specialised visual components.
+- D3.js for production financial charts and data visualisations.
+
+Do not introduce Chart.js, Recharts, ECharts or other competing production chart frameworks.
+
+### Backend architecture
+
+The WDA ecosystem has an established backend allocation strategy.
+
+DataStatViz uses Node.js/Express and Django REST Framework.
+
+Other ecosystem platforms use an assigned backend rather than automatically using both.
+
+For WDA Finance, keep the backend integration layer modular and configurable.
+
+Do not assume that WDA Finance uses both Node.js/Express and Django.
+
+Do not invent backend services, endpoints, authentication mechanisms or database schemas that have not been established.
+
+Build the frontend with clean API service interfaces and mock data where actual backend integrations are not yet available.
+
+### Database
+
+Follow the WDA ecosystem's Supabase PostgreSQL architecture where applicable to the assigned backend.
+
+### Engineering principles
+
+- Strict TypeScript.
+- Reusable components.
+- Separation of concerns.
+- Modular architecture.
+- Strong type definitions.
+- Financial calculation accuracy.
+- Accessible interfaces.
+- Mobile-first design.
+- Security-conscious development.
+- Performance optimisation.
+- SEO optimisation.
+- Maintainable code.
+
+---
+
+## 4. DESIGN SYSTEM AND BRAND IDENTITY
+
+This is a critical requirement.
+
+First inspect the existing DataStatViz project and its established design system.
+
+Identify:
+
+- Brand colours.
+- Typography.
+- Logo.
+- Navigation.
+- Navbar dimensions.
+- Sidebar design.
+- Footer.
+- Buttons.
+- Form elements.
+- Cards.
+- Borders.
+- Shadows.
+- Spacing.
+- Responsive breakpoints.
+- Dark and light theme behaviour, if implemented.
+- Reusable UI components.
+
+Use the actual established DataStatViz design as the reference.
+
+Where possible, reuse the shared design system or import existing shared components and design tokens rather than recreating them independently.
+
+If the projects are in separate repositories, establish a clean shared design-token or component-package strategy where practical.
+
+Do not invent an unrelated colour palette.
+
+Do not introduce arbitrary gradients, excessive animations, unnecessary glassmorphism or decorative elements that conflict with the established WDA visual identity.
+
+WDA Finance should have a distinctive financial interface while remaining recognisably part of the WDA ecosystem.
+
+The interface should look professional, analytical, modern and trustworthy.
+
+---
+
+## 5. WEBSITE STRUCTURE: MAIN NAVIGATION
+
+Create a comprehensive but organised navigation system.
+
+Recommended primary navigation:
+
+1. Home
+2. Markets
+3. Calculators
+4. Financial Charts
+5. Corporate Finance
+6. Quantitative Finance
+7. Research & Insights
+8. Education
+9. About
+
+Use suitable dropdowns or mega menus for the extensive sections.
+
+Do not overcrowd the navbar.
+
+On mobile devices, provide a responsive navigation drawer.
+
+Include global search and a clear route to the calculator collection.
+
+---
+
+## 6. HOMEPAGE
+
+Create a sophisticated financial homepage.
+
+The homepage should include:
+
+### A. Hero section
+
+Title:
+
+"Understand Finance. Analyse Markets. Make Better Financial Decisions."
+
+Subtitle:
+
+"Explore global financial markets, analyse investments, calculate financial outcomes and understand the mathematics behind finance."
+
+Include:
+
+- Prominent search bar.
+- Explore Calculators CTA.
+- Explore Markets CTA.
+- Financial research CTA.
+
+### B. Market overview
+
+Create a market overview dashboard containing configurable data cards for:
+
+- Major stock indices.
+- Selected global equities.
+- Bitcoin.
+- Ethereum.
+- Selected cryptocurrency indicators.
+- Major currency pairs.
+- Government bond yields.
+- Relevant financial indicators.
+
+Use clearly labelled mock data until a verified market-data API is connected.
+
+Never present fabricated figures as real-time market prices.
+
+Clearly distinguish real-time, delayed, historical and demonstration data.
+
+### C. Featured financial calculators
+
+Show selected calculators, such as:
+
+- Compound Interest Calculator.
+- Investment Return Calculator.
+- NPV Calculator.
+- IRR Calculator.
+- WACC Calculator.
+- DCF Valuation Calculator.
+- Loan Calculator.
+- Mortgage Calculator.
+
+### D. Financial chart section
+
+Show selected D3 visualisations:
+
+- Stock performance.
+- Market index performance.
+- Bond yield curve.
+- Portfolio performance.
+- Cryptocurrency market capitalisation.
+
+### E. Financial research
+
+Display selected research articles, company analysis, financial explainers and market research.
+
+### F. Explore financial divisions
+
+Present the 15 major divisions in an attractive card-based layout.
+
+### G. Education section
+
+Introduce financial mathematics, corporate finance, quantitative finance and financial engineering learning resources.
+
+### H. Footer
+
+Include:
+
+- About WDA Finance.
+- Contact.
+- Research methodology.
+- Data sources.
+- Privacy policy.
+- Terms of use.
+- Financial disclaimer.
+- Data licensing information.
+- Links to other WDA websites.
+
+---
+
+## 7. THE 15 MAJOR FINANCIAL DIVISIONS
+
+Build dedicated section landing pages and appropriate sub-navigation for each division.
+
+### 01. Stock Market Intelligence
+
+Include:
+
+- Stock market overview.
+- Individual stock profiles.
+- Stock price charts.
+- Company financial statements.
+- Market capitalisation.
+- Earnings.
+- Dividends.
+- Financial ratios.
+- Stock screeners.
+- Equity valuation.
+- Company comparisons.
+- Historical performance.
+
+Create reusable stock profile templates.
+
+A stock profile should support company overview, price performance, financial statements, ratios, dividends, historical data and research.
+
+### 02. Cryptocurrency Intelligence
+
+Include:
+
+- Cryptocurrency market overview.
+- Bitcoin.
+- Ethereum.
+- Other digital assets.
+- Historical price performance.
+- Trading volume.
+- Market capitalisation.
+- Market dominance.
+- Cryptocurrency comparisons.
+- Portfolio tracking.
+- Blockchain economics.
+
+### 03. Financial Calculators
+
+Build a comprehensive calculator platform.
+
+Organise calculators into:
+
+- Financial mathematics.
+- Investment.
+- Stocks.
+- Bonds.
+- Loans.
+- Mortgages.
+- Retirement.
+- Corporate finance.
+- Portfolio management.
+- Risk management.
+- Derivatives.
+- Forex.
+- Quantitative finance.
+
+Create reusable calculator components.
+
+Each calculator must support:
+
+1. Clear input fields.
+2. Input validation.
+3. Mathematical formulas.
+4. Calculation results.
+5. Step-by-step explanations.
+6. Interpretation.
+7. Relevant charts.
+8. Example calculations.
+9. Related calculators.
+10. Assumptions and limitations.
+
+Create a central financial calculation engine.
+
+Separate financial formulas from presentation components.
+
+Use TypeScript and automated tests for all important calculations.
+
+Never use arbitrary rounding during intermediate calculations where it could materially affect accuracy.
+
+### 04. Financial Charts and Visualisations
+
+Use D3.js for all production charts.
+
+Create reusable chart components and chart infrastructure.
+
+Support:
+
+- Line charts.
+- Area charts.
+- Candlestick charts.
+- OHLC charts.
+- Bar charts.
+- Histograms.
+- Scatter plots.
+- Heatmaps.
+- Waterfall charts.
+- Yield curves.
+- Efficient frontiers.
+- Portfolio allocation charts.
+- Drawdown charts.
+- Financial payoff diagrams.
+- Sensitivity charts.
+- Correlation matrices.
+
+Every chart should support suitable axes, tooltips, responsive dimensions, data-source attribution and clear legends.
+
+### 05. Corporate Finance
+
+Include:
+
+- Capital budgeting.
+- Capital structure.
+- WACC.
+- CAPM.
+- Cost of capital.
+- NPV.
+- IRR.
+- Dividend policy.
+- Working capital.
+- Mergers and acquisitions.
+- Corporate valuation.
+- Financial forecasting.
+- DCF valuation.
+
+### 06. Quantitative Finance
+
+Include:
+
+- Modern portfolio theory.
+- Portfolio optimisation.
+- Factor models.
+- Financial econometrics.
+- Time-series analysis.
+- Statistical arbitrage research.
+- Monte Carlo simulations.
+- Stochastic processes.
+- Quantitative risk models.
+- Quantitative trading research.
+
+### 07. Derivatives and Structured Products
+
+Include:
+
+- Options.
+- Futures.
+- Forwards.
+- Swaps.
+- Black-Scholes.
+- Binomial pricing.
+- Option Greeks.
+- Hedging.
+- Structured products.
+
+### 08. Fixed Income and Money Markets
+
+Include:
+
+- Government bonds.
+- Corporate bonds.
+- Bond valuation.
+- Yield to maturity.
+- Duration.
+- Convexity.
+- Treasury bills.
+- Credit ratings.
+- Yield curves.
+- Money markets.
+
+### 09. Forex and International Finance
+
+Include:
+
+- Foreign exchange.
+- Currency conversion.
+- Exchange-rate analysis.
+- Currency risk.
+- Purchasing power parity.
+- Interest rate parity.
+- Forward exchange rates.
+- International finance.
+
+### 10. Personal Finance and Wealth Management
+
+Include:
+
+- Budgeting.
+- Saving.
+- Investment planning.
+- Retirement.
+- Debt management.
+- Wealth accumulation.
+- Asset allocation.
+- Financial independence.
+
+### 11. Financial Risk Management
+
+Include:
+
+- Value at Risk.
+- Expected Shortfall.
+- Credit risk.
+- Market risk.
+- Liquidity risk.
+- Stress testing.
+- Scenario analysis.
+- Volatility.
+- Maximum drawdown.
+- Risk-adjusted returns.
+
+### 12. Macroeconomics and Financial Markets
+
+Include:
+
+- Interest rates.
+- Central banking.
+- Inflation and markets.
+- Monetary policy.
+- Fiscal policy.
+- Economic cycles.
+- Global capital markets.
+
+Avoid duplicating DataStatViz's general world economic research.
+
+Focus on the financial-market implications and applications.
+
+### 13. Financial Accounting and Analysis
+
+Include:
+
+- Income statements.
+- Balance sheets.
+- Cash flow statements.
+- Financial ratios.
+- Accounting standards.
+- Earnings quality.
+- Financial statement analysis.
+- Company performance.
+
+### 14. Financial Technology and AI
+
+Include:
+
+- Financial machine learning.
+- AI in finance.
+- Algorithmic trading research.
+- Financial data engineering.
+- Robo-advisory technology.
+- Fraud detection.
+- Fintech innovation.
+
+### 15. Financial Education and Research Academy
+
+Include:
+
+- Finance fundamentals.
+- Financial mathematics.
+- Corporate finance.
+- Investment analysis.
+- Financial modelling.
+- Derivatives.
+- Quantitative finance.
+- Financial engineering.
+- Case studies.
+- Practical exercises.
+- Research papers.
+
+---
+
+## 8. FINANCIAL CALCULATOR ENGINE
+
+The calculator engine is one of the most important parts of the platform.
+
+Design it as a reusable, scalable system.
+
+The long-term roadmap includes at least 120 calculators across 12 categories.
+
+Create a calculator registry with:
+
+- Unique calculator ID.
+- Name.
+- Category.
+- Description.
+- Formula.
+- Input definitions.
+- Output definitions.
+- Validation rules.
+- Calculation implementation.
+- Educational explanation.
+- Related calculators.
+- Publication status.
+
+Implement the following initial calculators as representative working products:
+
+1. Simple Interest Calculator.
+2. Compound Interest Calculator.
+3. Present Value Calculator.
+4. Future Value Calculator.
+5. CAGR Calculator.
+6. ROI Calculator.
+7. NPV Calculator.
+8. IRR Calculator.
+9. WACC Calculator.
+10. CAPM Calculator.
+11. Loan Amortisation Calculator.
+12. Bond Yield to Maturity Calculator.
+13. Dividend Yield Calculator.
+14. P/E Ratio Calculator.
+15. Sharpe Ratio Calculator.
+16. Portfolio Return Calculator.
+17. Portfolio Variance Calculator.
+18. Black-Scholes Calculator.
+19. Maximum Drawdown Calculator.
+20. Value at Risk Calculator.
+
+These must be genuine functional calculators, not static mockup pages.
+
+Use appropriate mathematical implementations and tests.
+
+Build a consistent calculator interface that can support all future calculators without rewriting the application architecture.
+
+---
+
+## 9. FINANCIAL DATA AND API ARCHITECTURE
+
+Prepare a modular financial data integration system.
+
+Potential data providers include:
+
+- Alpha Vantage.
+- Financial Modeling Prep.
+- Polygon.io.
+- Twelve Data.
+- CoinGecko.
+- CoinMarketCap.
+- FRED.
+- SEC EDGAR.
+- Nasdaq Data Link.
+- Official stock exchange sources.
+
+Do not assume API access has already been purchased or configured.
+
+Do not expose API keys in frontend code.
+
+Prepare:
+
+- Provider interfaces.
+- Data normalisation.
+- API caching.
+- Rate-limit management.
+- Error handling.
+- Historical data retrieval.
+- Data freshness metadata.
+- Source attribution.
+- Provider licensing metadata.
+
+Use mock datasets for initial frontend development, clearly labelled as demonstrations.
+
+Design the system to support multiple providers without coupling the entire frontend to one provider.
+
+---
+
+## 10. SEARCH AND DISCOVERY
+
+Implement a unified search experience.
+
+Users should be able to find:
+
+- Calculators.
+- Stocks.
+- Cryptocurrencies.
+- Financial charts.
+- Research articles.
+- Educational resources.
+- Financial terminology.
+
+Support relevant filters and search categories.
+
+Make financial calculators especially easy to discover.
+
+---
+
+## 11. FINANCIAL EDUCATION AND FORMULA LIBRARY
+
+Create a structured educational knowledge system.
+
+Each financial concept should have:
+
+- Definition.
+- Explanation.
+- Formula.
+- Mathematical notation.
+- Variables.
+- Derivation where relevant.
+- Worked example.
+- Practical application.
+- Common mistakes.
+- Limitations.
+- Related calculators.
+- Related research.
+
+Build a searchable financial glossary and formula library.
+
+Use mathematical notation appropriately.
+
+---
+
+## 12. USER EXPERIENCE
+
+Design for desktop, tablet and mobile.
+
+Mobile responsiveness is particularly important.
+
+Requirements:
+
+- Fast page loading.
+- Clear navigation.
+- Responsive charts.
+- Accessible calculator forms.
+- Readable financial tables.
+- Keyboard accessibility.
+- Proper contrast.
+- Responsive data cards.
+- Useful loading and error states.
+- No unnecessary animations.
+- Consistent layouts.
+
+Complex financial tables should be horizontally scrollable or transformed into appropriate mobile layouts.
+
+Do not sacrifice functionality on smaller screens.
+
+---
+
+## 13. SECURITY AND FINANCIAL TRUST
+
+Implement security-conscious engineering.
+
+Requirements:
+
+- Input validation.
+- Secure API key handling.
+- Server-side validation.
+- Rate limiting where appropriate.
+- Safe authentication integration.
+- Appropriate access control.
+- Secure error handling.
+- Protection against common web vulnerabilities.
+- No exposure of confidential information.
+
+For financial calculations:
+
+- Validate mathematical domains.
+- Handle division by zero.
+- Handle invalid cash-flow sequences.
+- Handle negative values appropriately.
+- Distinguish percentages from decimal inputs.
+- Specify currency and time units.
+- Handle missing financial observations.
+- Provide warnings for unrealistic assumptions.
+
+Do not present financial projections as guaranteed outcomes.
+
+Do not present market information as investment recommendations.
+
+Include educational and informational disclaimers.
+
+---
+
+## 14. SEO AND CONTENT ARCHITECTURE
+
+Build SEO-friendly page structures.
+
+Every calculator should have a dedicated URL.
+
+Every financial topic should have a dedicated landing page.
+
+Implement:
+
+- Metadata.
+- Open Graph tags.
+- Canonical URLs.
+- Sitemap.
+- Robots configuration.
+- Structured data where appropriate.
+- Semantic HTML.
+- Breadcrumb navigation.
+- Internal linking.
+- Descriptive headings.
+
+Design article templates for financial education and research.
+
+Avoid duplicated articles from DataStatViz.
+
+---
+
+## 15. ADMINISTRATION AND FUTURE FEATURES
+
+Prepare the architecture for an administrative dashboard that can eventually manage:
+
+- Articles.
+- Financial calculators.
+- Financial charts.
+- Financial datasets.
+- Market information.
+- Educational content.
+- Research publications.
+- User submissions.
+- Content publication status.
+- Data provider configuration.
+
+Do not expose administrative functionality to ordinary users.
+
+Keep the architecture ready for future:
+
+- User accounts.
+- Watchlists.
+- Portfolio tracking.
+- Saved calculations.
+- Personal dashboards.
+- Downloadable reports.
+- Advanced financial modelling workspaces.
+
+Do not implement unfinished features as fake working functionality.
+
+---
+
+## 16. INITIAL DEVELOPMENT REQUIREMENTS
+
+Before coding:
+
+1. Inspect the existing project repository.
+2. Inspect the available DataStatViz design system and existing components.
+3. Identify reusable components and design tokens.
+4. Identify the existing Next.js version and dependencies.
+5. Understand the repository structure.
+6. Propose an appropriate WDA Finance architecture.
+7. Identify missing assets and configuration.
+8. Do not overwrite existing work without justification.
+
+Then proceed with implementation.
+
+### Initial implementation priorities
+
+Build:
+
+1. Project foundation.
+2. Shared WDA design system integration.
+3. Main navbar.
+4. Responsive navigation.
+5. Footer.
+6. Homepage.
+7. Financial division landing pages.
+8. Calculator collection.
+9. Reusable calculator engine.
+10. Initial working calculators.
+11. Financial chart infrastructure.
+12. Research and educational page templates.
+13. Search interface.
+14. Responsive layouts.
+
+Build complete, usable components rather than superficial placeholders.
+
+Where external APIs are unavailable, use clearly labelled demonstration data and create interfaces for future integration.
+
+### Code quality
+
+- Use reusable components.
+- Avoid unnecessary duplication.
+- Keep components reasonably focused.
+- Use meaningful names.
+- Use TypeScript interfaces and types.
+- Separate calculation logic from UI.
+- Add automated tests for financial mathematics.
+- Maintain consistent formatting.
+- Avoid unnecessary dependencies.
+- Document important architectural decisions.
+
+### Important development instruction
+
+Do not attempt to build every planned financial calculator and market integration in a single generation.
+
+First establish the complete scalable foundation.
+
+Then implement each feature systematically.
+
+Do not claim that functionality works when it is only a visual placeholder.
+
+Do not invent market data, financial results, API responses or backend integrations.
+
+---
+
+## 17. FINAL DESIGN OBJECTIVE
+
+The finished WDA Finance website should feel like a combination of:
+
+- A financial research platform.
+- A financial calculator laboratory.
+- A quantitative finance learning environment.
+- A financial market intelligence dashboard.
+- A corporate finance research library.
+- A modern financial data visualisation platform.
+
+It must have the professional quality, visual consistency and engineering standards expected of a serious member of the WDA ecosystem.
+
+Build it with scalability in mind.
+
+The ultimate objective is to make WDA Finance a comprehensive destination where users can:
+
+LEARN FINANCE.
+
+EXPLORE FINANCIAL MARKETS.
+
+ANALYSE INVESTMENTS.
+
+CALCULATE FINANCIAL OUTCOMES.
+
+UNDERSTAND FINANCIAL MATHEMATICS.
+
+BUILD FINANCIAL MODELS.
+
+EXPLORE QUANTITATIVE FINANCE.
+
+AND UNDERSTAND THE WORLD OF FINANCE THROUGH DATA.
+
+**Project name: WDA Finance**
+
+**Parent ecosystem: World Data Analysis Project**
+
+**Primary frontend: Next.js + TypeScript**
+
+**Styling: Tailwind CSS + Vanilla CSS**
+
+**Production charting: D3.js**
+
+**Design reference: Existing DataStatViz design system**
+
+**Development philosophy: Modular, scalable, accurate, secure, mobile-first and research-oriented.**
